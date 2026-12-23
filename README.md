@@ -2,7 +2,7 @@
 
 Official implementation of **Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate VLMs** (NeurIPS 2026).
 
-[![Paper](https://img.shields.io/badge/arXiv-Paper-b31b1b.svg)](https://arxiv.org/abs/2612.34850)
+[![arXiv](https://img.shields.io/badge/arXiv-Paper-b31b1b.svg)](https://arxiv.org/abs/2612.34850)
 [![OpenReview](https://img.shields.io/badge/OpenReview-NeurIPS%202026-blue.svg)](https://openreview.net/forum?id=T7WbWqjpqm)
 
 ## Overview
@@ -11,7 +11,7 @@ FlashPruner is an efficient framework for accelerating Vision-Language Models (V
 
 By reducing redundant visual tokens and leveraging on-policy distillation, FlashPruner aims to improve inference efficiency while preserving the model's multimodal capabilities.
 
-This repository provides the implementation of:
+This repository provides implementations for:
 
 - **Inference:** Efficient VLM inference with a configurable vision token retention ratio.
 - **Supervised Fine-Tuning (SFT):** Warm-up training of the pruner.
@@ -19,7 +19,7 @@ This repository provides the implementation of:
 
 ## Installation
 
-The training pipeline is built upon two existing open-source frameworks. Please follow their respective installation instructions to set up the required environments:
+The training pipeline builds upon two open-source frameworks. Please follow their respective installation instructions to set up the required environments.
 
 | Component | Requirements and Installation |
 | :--- | :--- |
@@ -78,13 +78,18 @@ Final Pruner Checkpoint
 Efficient Inference
 ```
 
+### Data Preparation
+
+> [!NOTE]
+> We plan to release the training datasets used in our paper soon. In the meantime, you can prepare your own training datasets following the data construction procedure described in the [paper](https://arxiv.org/abs/2612.34850).
+
 ### Stage 1: Supervised Fine-Tuning (SFT)
 
 Our SFT implementation is built upon [Qwen-VL-Series-Finetune](https://github.com/2U1/Qwen-VL-Series-Finetune).
 
-Please follow the original repository for environment setup and training data preparation.
+Please refer to the original repository for environment setup and dataset formatting instructions.
 
-To perform warm-up training:
+To perform warm-up training of the pruner, run:
 
 ```bash
 cd ./SFT
@@ -109,7 +114,7 @@ The resulting pruner checkpoint is used to initialize the pruner in the subseque
 
 Our OPD implementation is built upon [KDFlow](https://github.com/songmzhang/KDFlow).
 
-Please refer to the original repository for environment setup and data preparation.
+Please refer to the original repository for environment setup and dataset formatting instructions.
 
 Initialize the pruner with the checkpoint obtained from Stage 1 and launch on-policy distillation:
 
@@ -136,6 +141,15 @@ bash run_opd.sh
 
 After training, the resulting pruner checkpoint can be used directly for inference, as described in [Quick Start](#quick-start).
 
+## Evaluation
+
+Our evaluation is based on [lmms-eval](https://github.com/evolvinglmms-lab/lmms-eval), a unified evaluation framework for multimodal models.
+
+FlashPruner can be readily integrated into lmms-eval to evaluate pruned VLMs across various multimodal benchmarks.
+
+> [!NOTE]
+> The evaluation code and instructions for reproducing the results reported in our paper will be released soon.
+
 ## Repository Structure
 
 ```text
@@ -155,8 +169,9 @@ Our implementation builds upon the following excellent open-source projects:
 
 - [Qwen-VL-Series-Finetune](https://github.com/2U1/Qwen-VL-Series-Finetune)
 - [KDFlow](https://github.com/songmzhang/KDFlow)
+- [lmms-eval](https://github.com/evolvinglmms-lab/lmms-eval)
 
-We sincerely thank their authors and contributors for making their work publicly available.
+We sincerely thank the authors and contributors of these projects for their valuable contributions to the open-source community.
 
 ## Citation
 
@@ -164,12 +179,9 @@ If you find our work useful in your research, please consider citing:
 
 ```bibtex
 @inproceedings{wang2026fewer,
-    title     = {Fewer Tokens, Fewer Layers: Efficient Vision Token
-                 Pruning and On-Policy Distillation to Accelerate {VLM}s},
-    author    = {Shuai Wang and Shitong Shao and Qi Xuan and
-                 Zhaowei Zhu and Jiaheng Wei},
-    booktitle = {The Fortieth Annual Conference on Neural
-                 Information Processing Systems},
+    title     = {Fewer Tokens, Fewer Layers: Efficient Vision Token Pruning and On-Policy Distillation to Accelerate {VLM}s},
+    author    = {Shuai Wang and Shitong Shao and Qi Xuan and Zhaowei Zhu and Jiaheng Wei},
+    booktitle = {The Fortieth Annual Conference on Neural Information Processing Systems},
     year      = {2026},
     url       = {https://openreview.net/forum?id=T7WbWqjpqm}
 }
