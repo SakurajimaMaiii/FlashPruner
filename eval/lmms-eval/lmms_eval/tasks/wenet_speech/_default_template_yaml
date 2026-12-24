@@ -1,0 +1,14 @@
+dataset_path: lmms-lab-audio/WenetSpeech
+dataset_kwargs:
+  token: True
+doc_to_target: "text"
+doc_to_visual: !function utils.wenet_speech_doc_to_audio
+doc_to_text: !function utils.wenet_speech_doc_to_text
+generation_kwargs:
+  max_new_tokens: 256
+  do_sample: false
+  temperature: 0.0
+
+metadata:
+  # 0.1: MER tokenizer no longer merges CJK into preceding English tokens (#1636)
+  version: 0.1

@@ -1,0 +1,7 @@
+include: _default_template_yaml
+task: "vstar_bench_direct_attributes"
+process_docs: !function lmms_eval.tasks.vstar_bench.utils.vstar_direct_attributes_docs
+metric_list:
+  - metric: vstar_direct_attributes_acc
+    aggregation: !function utils.vstar_aggregate_results
+    higher_is_better: true
