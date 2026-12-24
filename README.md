@@ -21,10 +21,10 @@ This repository provides implementations for:
 
 The training pipeline builds upon two open-source frameworks. Please follow their respective installation instructions to set up the required environments.
 
-| Component | Requirements and Installation |
-| :--- | :--- |
-| SFT | [Qwen-VL-Series-Finetune](https://github.com/2U1/Qwen-VL-Series-Finetune) |
-| OPD | [KDFlow](https://github.com/songmzhang/KDFlow) |
+| Component | Requirements and Installation | License |
+| :--- | :--- | :--- |
+| SFT | [Qwen-VL-Series-Finetune](https://github.com/2U1/Qwen-VL-Series-Finetune) | [Apache License 2.0](https://github.com/2U1/Qwen-VL-Series-Finetune/blob/master/LICENSE)
+| OPD | [KDFlow](https://github.com/songmzhang/KDFlow) | [MIT](https://github.com/songmzhang/KDFlow/blob/main/LICENSE) |
 
 We recommend using separate environments for SFT and OPD to avoid potential dependency conflicts.
 
