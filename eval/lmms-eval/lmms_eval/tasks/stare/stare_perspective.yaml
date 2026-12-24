@@ -1,0 +1,4 @@
+dataset_name: perspective
+test_split: train
+task: "stare_perspective"
+include: _default_template_yaml

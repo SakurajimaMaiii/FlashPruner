@@ -145,10 +145,61 @@ After training, the resulting pruner checkpoint can be used directly for inferen
 
 Our evaluation is based on [lmms-eval](https://github.com/evolvinglmms-lab/lmms-eval), a unified evaluation framework for multimodal models.
 
-FlashPruner can be readily integrated into lmms-eval to evaluate pruned VLMs across various multimodal benchmarks.
+FlashPruner is integrated into lmms-eval through the `flashpruner_qwen2_5_vl` model backend. The trimmed lmms-eval core, FlashPruner model adapter, evaluation dependencies, and launcher are provided under `eval/`. The current integration supports `Qwen/Qwen2.5-VL-7B-Instruct` only and enforces `batch_size=1`.
 
-> [!NOTE]
-> The evaluation code and instructions for reproducing the results reported in our paper will be released soon.
+### Evaluation Environment
+
+Evaluation requires Python 3.10 or newer and a CUDA-capable GPU. Install a PyTorch build compatible with your CUDA version first, then install the remaining evaluation dependencies:
+
+```bash
+pip install -r eval/requirements.txt
+```
+
+The launcher adds `eval/lmms-eval` and `infer/src` to `PYTHONPATH`; no package installation or manual `PYTHONPATH` configuration is required. The default attention implementation is PyTorch SDPA, so FlashAttention is not required.
+
+### Run Evaluation
+
+Set the model path and trained pruner checkpoint:
+
+```bash
+export MODEL_PATH=/path/to/Qwen2.5-VL-7B-Instruct
+export PRUNER_CHECKPOINT=/path/to/pruner.pt
+export RETENTION_RATIO=0.10
+export GAMMA=6
+export EXIT_LAYERS=7
+export DEVICE=cuda
+export DTYPE=bfloat16
+export ATTENTION=sdpa
+```
+
+`MODEL_PATH` may be a local directory or the Hugging Face model ID `Qwen/Qwen2.5-VL-7B-Instruct`. `PRUNER_CHECKPOINT` is required; all other variables have the defaults shown above.
+
+Run a small smoke test first:
+
+```bash
+bash eval/run_flashpruner.sh \
+    --tasks mmbench_en_dev_lite \
+    --limit 4 \
+    --output_path outputs/flashpruner_smoke
+```
+
+Run the full benchmark after the smoke test succeeds:
+
+```bash
+bash eval/run_flashpruner.sh \
+    --tasks mmbench_en_dev_lite \
+    --output_path outputs/flashpruner_mmbench
+```
+
+Multiple tasks can be evaluated in one run by separating their names with commas:
+
+```bash
+bash eval/run_flashpruner.sh \
+    --tasks pope,mmbench_en_dev_lite \
+    --output_path outputs/flashpruner_eval
+```
+
+The available `--tasks` names are defined by the bundled lmms-eval task configurations. Do not override `--batch_size`; FlashPruner generation currently requires one sample per process.
 
 ## Repository Structure
 
@@ -156,6 +207,10 @@ FlashPruner can be readily integrated into lmms-eval to evaluate pruned VLMs acr
 FlashPruner/
 ├── infer/              # Inference implementation
 │   └── run_infer.sh    # Inference entry point
+├── eval/               # lmms-eval integration
+│   ├── lmms-eval/      # Trimmed lmms-eval core and task definitions
+│   ├── requirements.txt
+│   └── run_flashpruner.sh
 ├── SFT/                # Supervised fine-tuning
 │   └── run_sft.sh      # SFT training script
 ├── OPD/                # On-policy distillation
