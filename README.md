@@ -25,6 +25,7 @@ The training pipeline builds upon two open-source frameworks. Please follow thei
 | :--- | :--- | :--- |
 | SFT | [Qwen-VL-Series-Finetune](https://github.com/2U1/Qwen-VL-Series-Finetune) | [Apache License 2.0](https://github.com/2U1/Qwen-VL-Series-Finetune/blob/master/LICENSE)
 | OPD | [KDFlow](https://github.com/songmzhang/KDFlow) | [MIT](https://github.com/songmzhang/KDFlow/blob/main/LICENSE) |
+| Evaluation | [lmms-eval](https://github.com/evolvinglmms-lab/lmms-eval) | [MIT](https://github.com/EvolvingLMMs-Lab/lmms-eval/blob/main/LICENSE) |
 
 We recommend using separate environments for SFT and OPD to avoid potential dependency conflicts.
 
