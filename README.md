@@ -81,8 +81,11 @@ Efficient Inference
 
 ### Data Preparation
 
-> [!NOTE]
-> We plan to release the training datasets used in our paper soon. In the meantime, you can prepare your own training datasets following the data construction procedure described in the [paper](https://arxiv.org/abs/2612.34850).
+| Model | Data | 
+| --- | ---
+| Qwen2.5-VL-7B ([🤗 Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct)) | [FineVision](https://huggingface.co/datasets/HuggingFaceM4/FineVision) [LLaVA-Video-178K](https://huggingface.co/datasets/lmms-lab/LLaVA-Video-178K)|
+| LLaVA-1.5 ([🤗 liuhaotian/llava-v1.5-7b](https://huggingface.co/liuhaotian/llava-v1.5-7b)) |[llava_v1_5_mix665k.json](https://huggingface.co/datasets/liuhaotian/LLaVA-Instruct-150K/blob/main/llava_v1_5_mix665k.json) |
+| LLaVA-Video ([🤗 lmms-lab/LLaVA-Video-7B-Qwen2](https://huggingface.co/lmms-lab/LLaVA-Video-7B-Qwen2)) | [LLaVA-Video-178K](https://huggingface.co/datasets/lmms-lab/LLaVA-Video-178K)|
 
 ### Stage 1: Supervised Fine-Tuning (SFT)
 
